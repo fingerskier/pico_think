@@ -1,47 +1,33 @@
 # pico_think
 Embeddable AI model w/ online training
 
-## Architecture
+## Presups
+* local inference/translation
+* paradigm is translation rather than prediction, mayhaps prediction is a by-product of translating
+* model encodes wisdom, knowledge is elsewhere (could be a tightly-coupled datastore)
 
-* Encoder
-* Decoder
-* Multi-Head Latent attention
-* Expert models
-  * Transformer
-    * 128D encoder-decoder
-  * Diffuser
-    * 128D
-  * State-Space
-    * 128D
+## Arch Possibles
+* Transformer
+* Diffuser
+* State-Space
 * Vector store
-  * 128D
-* Pytorch implementation (GPU)
+* Knowledge graph
+
+- the models (or sub-models) could pass fixed-size vectors to each other or the various datastores for knowledge retrieval
 
 
 ## Functionality
-
-0. Input
-1. Encode
-2. Add a few stored vectors to the context
-3. Encode & attend
-4. Generate output from each module
-   * Transformer
-   * Diffuser
-   * State-Space
-5. Combine expert outputs via weighted sum
-6. Store the vector
-7. Decode and output
-
-* Everything is 128D
-
+* input a chunk, its _language_ and the desired output _language_.
+* output comes back in that language
 
 ## Training
+* English -> Lean
+* Lean -> English
+* English -> <programming_language>
+* <programming_language> -> English
+* et cetera
 
-* Pre-train the transformer on `./data`
-* Pre-train the diffuser on `./data`
-* Pre-train the state-space model on `./data`
-
-* Then do the whole graph to train just the MLA
+- the content matters as much as having a quality translation matters as much as the content...
 
 
 ## Sleep
@@ -56,9 +42,3 @@ Embeddable AI model w/ online training
   * search for dissimilar vectors
   * create a new vector from the fusion of those vectors
   * retain the sampled vectors
-
-
-## Architecture
-* Python
-* Pytorch
-* CLI chat interface
